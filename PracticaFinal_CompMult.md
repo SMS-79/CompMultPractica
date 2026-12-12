@@ -553,7 +553,7 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
 | 80 | 85.2412 | 47.6646 | 85.7476 | 47.6646 |
 | 100 | 87.2200 | 53.9615 | 87.8814 | 53.9615 |
 | 150 | 90.1407 | 68.6840 | 91.0389 | 68.6840 |
-| 200 | 91.7630 | 82.6956 | 92.9032 | 82.6956 |
+| 200 | 91.7630 | 82.6956 | 92.8032 | 82.6956 |
 </p>
 
 <p align="center"><em>Figura 39. MSE frente a RC para Img11 con tablas Huffman por defecto y a medida.</em></p>
