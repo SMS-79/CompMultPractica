@@ -72,6 +72,14 @@ En cada prueba, caliQ ajusta los pasos de cuantización que se aplican a los coe
 
 ### 3.3. Procedimiento y medidas
 
+**Tasa de compresión (RC)**. Espacio reducido por la compresión. `100 × (tamaño original (bytes) − tamaño comprimido (bytes)) / tamaño original (bytes)`.
+
+**Error cuadrático medio (MSE)**. Media de los cuadrados de las diferencias entre los valores RGB de la imagen original y los de la reconstrucción, sobre todos los píxeles y canales.
+
+**jcom_dflt/jcom_custom(Img, caliQ)**. Funciones que se encargan de la compresión por defecto y a medida respectivamente. Reciben como parámetro el nombre de la imagen a comprimir y el factor de calidad. Devuelven la tasa de compresión obtenida.
+
+**jdes_dflt/jdes_custom(Img)**. Funciones que se encargan de la descompresión por defecto y a medida respectivamente. Reciben como parámetro el nombre de la imagen a comprimir. Devuelven la tasa de compresión obtenida y el MSE calculado.
+
 El proceso que realizan ambas variantes de forma común es la transformación de cada imagen a YCbCr, y la aplicación de DCT con bloques de tamaño 8x8. Si las dimensiones requieren ampliar la imagen, se replican los píxeles del borde y se recupera el tamaño original tras la reconstrucción. Esto no será necesario ya que las resoluciones de todas las imágenes utilizadas son múltiplos de 8.
 
 En cuanto a cada variante por separado, la compresión por defecto utiliza tablas Huffman fijas, mientras que la variante a medida calcula y guarda cuatro tablas a partir de las frecuencias de los símbolos de los coeficientes cuantizados, las cuales dos se encargan de codificar los simbolos de luminancia DC y AC, mientras que las otras dos se encargan de los de crominancia. 
@@ -81,15 +89,17 @@ Para una misma imagen se espera obtener el mismo error cuadrático, ya que se ob
 **Pasos para recoger los datos del análisis:**
 
 1. Por cada una de las imágenes, comprimir y descomprimir 6 veces utilizando los 6 factores de calidad por cada una de las dos variantes (dflt -> por defecto, custom -> a medida).
-2. Obtener el RC y el MSE de cada compresión/descompresión y guardarlos en una tabla.
-3. Comprobar que, por cada compresión/descompresión, para la misma imagen y 
-4. Organizar las mediciones en una tabla y una gráfica comparativa por imagen.
+2. Obtener el RC y el MSE de cada compresión/descompresión utilizando las funciones jcom_dflt y jdes_dflt para la compresión y descompresión por defecto respectivamente, y las funciones jcom_custom y jdes_custom para la compresión y descompresión a medida respectivamente.
+3. Comprobar que, por cada compresión/descompresión, la compresión por jcom devuelve el mismo valor de RC que la descompresión por jdes para el mismo modelo, la misma imagen y el mismo factor de calidad, y para cada modelo (dflt y custom), sus funciones jdes respectivas devuelven el mismo MSE.
+4. Organizar los valores en una tabla, generar un gráfico con semilogy con escala logaritmica para representar la relación entre el RC y el MSE para los distintos factores de calidad y ambos modelos. 
+5. Mostrar al final una comparación demostrativa de una imagen que ha pasado por el proceso de compresión/decompresión con caliQ = 200 con la imagen original.
 
-**Tasa de compresión (RC)**. Porcentaje de espacio ahorrado, calculado como 100 × (tamaño original − tamaño comprimido) / tamaño original. Ambos tamaños se miden en bytes.
+Para la primera imagen, se ha documentado más detalladamente, con imagenes y explicaciones, el proceso de recolección de datos y análisis para demostrar los pasos a seguir y la interpretación de los datos obtenidos con más precisión. 
 
-**Error cuadrático medio (MSE)**. Media de los cuadrados de las diferencias entre los valores RGB de la imagen original y los de la reconstrucción, sobre todos los píxeles y canales.
+Para la generación de las gráficas, se ha utilizado el siguiente código: 
 
-[Si se automatizó la batería de pruebas o las gráficas, explicar brevemente qué pasos se automatizaron y cómo se conservaron las mediciones. Si hay una aportación original, señalarla explícitamente.]
+
+
 
 ### 3.4. Ampliaciones del experimento
 
