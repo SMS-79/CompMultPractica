@@ -96,10 +96,6 @@ Para una misma imagen se espera obtener el mismo error cuadrático, ya que se ob
 
 Para la primera imagen, se ha documentado más detalladamente, con imagenes y explicaciones, el proceso de recolección de datos y análisis para demostrar los pasos a seguir y la interpretación de los datos obtenidos con más precisión. 
 
-Para la generación de las gráficas, se ha utilizado el siguiente código: 
-
-
-
 
 ### 3.4. Ampliaciones del experimento
 
@@ -526,7 +522,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 ## Img11 · Barco en la arena
 
-Se ha elegido la imagen *Img11.bmp* ya que es una imagen de un tamaño muy pequeño que muestra unas losas las cuales todas tienen el mismo color y hay pocos matices, además de que la imagen se percibe como una imagen de baja resolución con poca información en la cual se pueden distinguir los píxeles a simple vista.
+Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la arena de la cual existen otras versiones con distintas propiedades, así que la utilizaremos para estudiar la compresión/descompresión dependiendo de estas diferencias en las imágenes. Adicionalmente, es una imagen con multiples tipos de elementos, desde un cielo simple que debería ser fácil comprimir, hasta elementos con texturas como la arena o elementos con detalles y contornos como el barco.
 
 <a name="Datos_Img11"></a>
 <p align="center">
