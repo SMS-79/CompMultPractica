@@ -1,4 +1,4 @@
-# Práctica 5 | Comprensión de imágenes basada en DCT
+# Práctica Final | Comprensión de imágenes basada en DCT
 
 - **Asignatura** Compresión Multimedia  
 - **Curso:** 4.º del Grado en Ingeniería Informática - 2026/2027  
@@ -82,7 +82,7 @@ Para una misma imagen se espera obtener el mismo error cuadrático, ya que se ob
 
 1. Por cada una de las imágenes, comprimir y descomprimir 6 veces utilizando los 6 factores de calidad por cada una de las dos variantes (dflt -> por defecto, custom -> a medida).
 2. Obtener el RC y el MSE de cada compresión/descompresión y guardarlos en una tabla.
-3. Comprobar que, por cada compresión/descompresión, la tasa de compresión coincide entre la compresión y la descompresión de una misma imagen utilizando una misma variante y un mismo factor de calidad
+3. Comprobar que, por cada compresión/descompresión, para la misma imagen y 
 4. Organizar las mediciones en una tabla y una gráfica comparativa por imagen.
 
 **Tasa de compresión (RC)**. Porcentaje de espacio ahorrado, calculado como 100 × (tamaño original − tamaño comprimido) / tamaño original. Ambos tamaños se miden en bytes.
