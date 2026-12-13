@@ -100,7 +100,7 @@ Para la primera imagen, se ha documentado más detalladamente, con imagenes y ex
 
 ## Img01 · Bicicleta frente a pared
 
-Se ha elegido la imagen *Img01.bmp* ya que es una imagen en la que se muestra una pared blanca simple de fondo, mientras que de frente se muestra una bicicleta más detallada. Queremos ver como la compresión afecta a los detalles de la bicicleta mientras vemos también si produce algun efecto en la pared. También  es una imagen *.bmp* con un tamaño no muy alto, para una asequible compresión/descompresión.
+Se ha elegido la imagen *Img01.bmp* ya que es una imagen en la que se muestra una pared blanca simple de fondo, mientras que de frente se muestra una bicicleta más detallada. Queremos ver como la compresión afecta a los detalles de la bicicleta mientras vemos también si produce algun efecto en la pared. También es una imagen *.bmp* con un tamaño no muy alto, para una asequible compresión/descompresión.
 
 <a name="Datos_Img01"></a>
 <p align="center">
@@ -554,7 +554,7 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
 
 <p align="center"><em>Figura 41. Relación RC MSE de Img11.bmp</em></p>
 
-Está imagen es una imagen mucho más compleja, con muchos elementos y detalles por todas partes. Es por esto que se observa que se obtiene una menor tasa de compresión. El compresor determina mucha información importante que no puede ignorar, por lo que se le hace más dificil comprimir mucho la imagen, y se obtienen menores tasas que las anteriores imágenenes, sobre todo para factores de calidad bajos. Por otro lado, no se observan valores de MSE muy altos teniendo en cuenta la gran cantidad de detalles que se pueden perder. Esto se debe a las reducidas tasas de compresión. Al comprimir menos la imagen, se mantienen más información, lo que permite restaurar la imagen con mayor fidelidad a pesar de la complejidad de esta. En cuanto a la compresión a medida, observamos que conforme va creciendo el factor de calidad, va aumentando la diferencia con la tasa de compresión de la compresión por defecto, mostrando que la compresión a medida realiza un mucho mejor trabajo, sobre todo cuando se intentan alcanzar altas tasas de compresión.
+En esta imagen, el cielo tiene zonas suaves, mientras que la arena y detalles del entorno y del barco son elementos que requieren de más información. El bitmap original de 8 bits ocupa un espacio relativamente pequeño desde un inicio, por lo que no se puede comprimir a unos tamaños mucho menores sin perder información importante. Es por esto que esta imagen tiene las tasas de compresión más bajas de todas las 6 imágenes analizadas. Con la compresión a medida se obtienen ligeras mejoras conforme va aumentando el factor de calidad.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -610,7 +610,7 @@ Se ha elegido la imagen *Img15.bmp* ya que es una imagen ya analizada salvo que 
 
 <p align="center"><em>Figura 46. Relación RC MSE de Img15.bmp</em></p>
 
-Podemos observar que se obtienen valores bastante bajos de error cuadrático y valores ligeramente superiores de la tasa de compresión. Esta imagen resulta más facil de comprimir, ya que no tiene ningún tipo de crominancia, la imagen está en blanco y negro. Podemos observar que la compresión a medida obtiene unas tasas de compresión mucho mayores que la compresión por defecto, lo que da a entender que esta compresión a medida resulta muy efectiva en la compresión de este tipo de imágenes sin crominancia.
+Esta versión de la imagen del barco conserva las formas y texturas de los elementos de la imagen original, pero al estar en blanco y negro, sus variaciones son principalmente respecto al brillo. Esto hace que haya menos información que guardar, resultando en unas mayores tasas de compresión y menores errores que la imagen anterior. El incremento de la compresión por la compresión a medida también se ve mejorado por la falta de color.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -663,7 +663,7 @@ Se ha elegido la imagen *Img21.bmp* ya que es, una vez más, una imagen ya anali
 
 <p align="center"><em>Figura 51. Relación RC MSE de Img21.bmp</em></p>
 
-Podemos observar que, a pesar de ser, a primera vista, la misma imagen que la imagen 11, se obtienen valores de MSE mucho menores y tasas de compresión mucho más altas, esto es debido al mayor tamaño del mapa de bits, que facilita la compresión de la imagen. El comportamiento de la compresión a medida en comparación a la compresión por defecto sigue siendo el mismo que el de la imagen 11.
+Esta imagen, a pesar de ser igual a la Img11 a primera vista, su bitmap es de 24 bits, en lugar de ser de 8 bits como Img11. Esto hace que el tamaño de la imagen sea el triple que el tamaño de la Img11, pero la imagen en sí es la misma, por lo que puede comprimir mucho más la imagen, obteniendo así tasas de compresión mayores. El error también es menor, ya que se pueden conservar más detalles gracias al bitmap más grande.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
