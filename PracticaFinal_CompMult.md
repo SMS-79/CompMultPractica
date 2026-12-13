@@ -18,13 +18,11 @@
    - [Entorno y diseño experimental](#31-entorno-y-diseño-experimental)
    - [Selección de imágenes y factores de calidad](#32-selección-de-imágenes-y-factores-de-calidad)
    - [Procedimiento y medidas](#33-procedimiento-y-medidas)
-   - [Ampliaciones del experimento](#34-ampliaciones-del-experimento)
 4. [Resultados experimentales](#4-resultados-experimentales)
    - [Resultados por imagen](#41-Imágenes)
    - [Comparación entre imágenes](#42-comparación-entre-imágenes)
 5. [Conclusiones](#5-conclusiones)
 6. [Bibliografía](#6-bibliografía)
-7. [Anexo opcional](#7-anexo-opcional)
 
 ## 1. Resumen
 
@@ -76,7 +74,7 @@ En cada prueba, caliQ ajusta los pasos de cuantización que se aplican a los coe
 
 **jcom_dflt/jcom_custom(Img, caliQ)**. Funciones que se encargan de la compresión por defecto y a medida respectivamente. Reciben como parámetro el nombre de la imagen a comprimir y el factor de calidad. Devuelven la tasa de compresión obtenida.
 
-**jdes_dflt/jdes_custom(Img)**. Funciones que se encargan de la descompresión por defecto y a medida respectivamente. Reciben como parámetro el nombre de la imagen a comprimir. Devuelven la tasa de compresión obtenida y el MSE calculado.
+**jdes_dflt/jdes_custom(Img)**. Funciones que se encargan de la descompresión por defecto y a medida respectivamente. Reciben como parámetro el nombre de la imagen comprimida. Devuelven la tasa de compresión obtenida y el MSE calculado.
 
 El proceso que realizan ambas variantes de forma común es la transformación de cada imagen a YCbCr, y la aplicación de DCT con bloques de tamaño 8x8. Si las dimensiones requieren ampliar la imagen, se replican los píxeles del borde y se recupera el tamaño original tras la reconstrucción. Esto no será necesario ya que las resoluciones de todas las imágenes utilizadas son múltiplos de 8.
 
@@ -129,7 +127,7 @@ Vemos que con la compresión por defecto utilizando un factor de calidad de 30. 
 
 <a name="Comparación caliq30 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_caliq30_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq30_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 3. Comparación imagen original/descomprimida dflt</em></p>
@@ -151,7 +149,7 @@ Ahora, utilizando la compresión a medida, vemos que obtenemos una mayor tasa de
 
 <a name="Comparación caliq30 custom"></a>
 <p align="center">
-  <img src="Images/Img01_caliq30_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq30_custom.png" width="400" heigth="400">
 </p>
 
 
@@ -174,7 +172,7 @@ Ahora, con la compresión por defecto con un factor de calidad de 50, obtenemos 
 
 <a name="Comparación caliq50 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_caliq50_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq50_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 7. Comparación imagen original/descomprimida dflt</em></p>
@@ -195,7 +193,7 @@ Se obtiene una vez más una tasa ligeramente mayor pero un MSE igual al de la co
 
 <a name="Comparación caliq50 custom"></a>
 <p align="center">
-  <img src="Images/Img01_caliq50_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq50_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 9. Comparación imagen original/descomprimida custom</em></p>
@@ -217,7 +215,7 @@ La compresión con caliQ 80 obtiene mayores tasas y MSE que el factor de calidad
 
 <a name="Comparación caliq80 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_caliq80_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq80_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 11. Comparación imagen original/descomprimida dflt</em></p>
@@ -238,7 +236,7 @@ Se obtienen resultados esperados observando el patron de ligero incremento de RC
 
 <a name="Comparación caliq80 custom"></a>
 <p align="center">
-  <img src="Images/Img01_caliq80_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq80_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 13. Comparación imagen original/descomprimida custom</em></p>
@@ -260,7 +258,7 @@ Obtenemos un incremento esperado, aunque en menor proporción que los factores d
 
 <a name="Comparación caliq100 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_caliq100_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq100_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 15. Comparación imagen original/descomprimida dflt</em></p>
@@ -280,7 +278,7 @@ Se obtiene un incremento de RC respecto al por defecto muy ligeramente superior 
 
 <a name="Comparación caliq100 custom"></a>
 <p align="center">
-  <img src="Images/Img01_caliq100_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq100_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 17. Comparación imagen original/descomprimida custom</em></p>
@@ -302,7 +300,7 @@ Obtenemos un incremento, como era de esperar, tanto para MSE como para RC. El in
 
 <a name="Comparación caliq150 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_caliq150_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq150_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 19. Comparación imagen original/descomprimida dflt</em></p>
@@ -323,7 +321,7 @@ Se obtiene un incremento respecto a la opción por defecto esperado.
 
 <a name="Comparación caliq150 custom"></a>
 <p align="center">
-  <img src="Images/Img01_caliq150_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq150_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 21. Comparación imagen original/descomprimida custom</em></p>
@@ -345,7 +343,7 @@ Volvemos a obtener un considerable incremento tanto en RC como en MSE al haber u
 
 <a name="Comparación caliq200 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_caliq200_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq200_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 23. Comparación imagen original/descomprimida dflt</em></p>
@@ -366,7 +364,7 @@ Se obtiene un incremento respecto a la opción por defecto esperado.
 
 <a name="Comparación caliq200 custom"></a>
 <p align="center">
-  <img src="Images/Img01_caliq200_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_Caliq200_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 25. Comparación imagen original/descomprimida custom</em></p>
@@ -448,7 +446,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 <a name="Comparación_Img06"></a>
 <p align="center">
-  <img src="Images/Img06_caliq200_dflt.png" heigth="400">
+  <img src="Images/Img06_Caliq200_dflt.png" heigth="400">
 </p>
 
 <p align="center"><em>Figura 32. Comparación imagen original/descomprimida con caliQ = 200</em></p>
@@ -498,13 +496,13 @@ Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy peque
 
 <p align="center"><em>Figura 36. Relación RC MSE de Img09.bmp</em></p>
 
-Esta imagen, a pesar de parecer simple y tener un tamaño muy pequeño, al comprimirla, obtuvo el error más alto de todas las imágenes, con valores de MSE entre 42.5397 y 151.1946. Igualmente, se alcanzó una alta tasa de compresión utilizando la compresión por defecto, llegando a valer dicha tasa 97.4538% con `caliQ=200`. Esta alta compresión junto con el alto error se produce a causa de todos los pequeños detalles y contornos que posee. Con la compresión a medida se obtuvieron mejoras en la tasa de compresión similares a las obtenidas con la Img01, con unos aumentos en la tasa de compresión de 0.1%-0.35%.
+Esta imagen, a pesar de parecer simple y tener un tamaño muy pequeño, al comprimirla, obtuvo el error más alto de todas las imágenes, con valores de MSE entre 42.5397 y 151.1946. Igualmente, se alcanzó una alta tasa de compresión utilizando la compresión por defecto, llegando a valer dicha tasa 97.4538% con `caliQ=200`. Esta alta compresión se produce a causa de todos los pequeños detalles y contornos que posee, y el alto error es por la ausencia de dichos detalles y contornos al realizar la compresión. Con la compresión a medida se obtuvieron mejoras en la tasa de compresión similares a las obtenidas con la Img01, con unos aumentos en la tasa de compresión de 0.1%-0.35%.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
 <a name="Comparación_Img09"></a>
 <p align="center">
-  <img src="Images/Img09_caliq200_dflt.png" heigth="400">
+  <img src="Images/Img09_Caliq200_dflt.png" heigth="400">
 </p>
 
 <p align="center"><em>Figura 37. Comparación imagen original/descomprimida con caliQ = 200</em></p>
@@ -554,13 +552,13 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
 
 <p align="center"><em>Figura 41. Relación RC MSE de Img11.bmp</em></p>
 
-En esta imagen, el cielo tiene zonas suaves, mientras que la arena y detalles del entorno y del barco son elementos que requieren de más información. El bitmap original de 8 bits ocupa un espacio relativamente pequeño desde un inicio, por lo que no se puede comprimir a unos tamaños mucho menores sin perder información importante. Es por esto que esta imagen tiene las tasas de compresión más bajas de todas las 6 imágenes analizadas. Con la compresión a medida se obtienen ligeras mejoras conforme va aumentando el factor de calidad.
+En esta imagen, el cielo tiene zonas suaves, mientras que la arena y detalles del entorno y del barco son elementos que requieren de más información. El bitmap original de 8 bits ocupa un espacio relativamente pequeño desde un inicio, es por esto que esta imagen tiene las tasas de compresión más bajas de todas las 6 imágenes analizadas. Con la compresión a medida se obtienen ligeras mejoras conforme va aumentando el factor de calidad.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
 <a name="Comparación_Img11"></a>
 <p align="center">
-  <img src="Images/Img11_caliq200_dflt.png" heigth="400">
+  <img src="Images/Img11_Caliq200_dflt.png" heigth="400">
 </p>
 
 <p align="center"><em>Figura 42. Comparación imagen original/descomprimida con caliQ = 200</em></p>
@@ -616,7 +614,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 <a name="Comparación_Img15"></a>
 <p align="center">
-  <img src="Images/Img15_caliq200_dflt.png" heigth="400">
+  <img src="Images/Img15_Caliq200_dflt.png" heigth="400">
 </p>
 
 <p align="center"><em>Figura 47. Comparación imagen original/descomprimida con caliQ = 200</em></p>
@@ -663,13 +661,13 @@ Se ha elegido la imagen *Img21.bmp* ya que es, una vez más, una imagen ya anali
 
 <p align="center"><em>Figura 51. Relación RC MSE de Img21.bmp</em></p>
 
-Esta imagen, a pesar de ser igual a la Img11 a primera vista, su bitmap es de 24 bits, en lugar de ser de 8 bits como Img11. Esto hace que el tamaño de la imagen sea el triple que el tamaño de la Img11, pero la imagen en sí es la misma, por lo que puede comprimir mucho más la imagen, obteniendo así tasas de compresión mayores. El error también es menor, ya que se pueden conservar más detalles gracias al bitmap más grande.
+Esta imagen, a pesar de ser igual a la Img11 a primera vista, su bitmap es de 24 bits, en lugar de ser de 8 bits como Img11. Esto hace que el tamaño de la imagen sea el triple que el tamaño de la Img11, pero la imagen en sí es la misma, por lo que puede comprimir mucho más la imagen, obteniendo así tasas de compresión mayores.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
 <a name="Comparación_Img21"></a>
 <p align="center">
-  <img src="Images/Img21_caliq200_dflt.png" heigth="400">
+  <img src="Images/Img21_Caliq200_dflt.png" heigth="400">
 </p>
 
 <p align="center"><em>Figura 52. Comparación imagen original/descomprimida con caliQ = 200</em></p>
