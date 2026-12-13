@@ -408,11 +408,11 @@ Se aprecia una imagen casi igual de borrosa que con la descompresión por defect
 
 <p align="center"><em>Figura 27. Relación RC MSE de Img01.bmp</em></p>
 
-Podemos observar que la Img01.bmp es una imagen muy comprimible, ya que desde un principio nos comienza dando una tasa de compresión bastante buena y un error bastante bajo. Con mayores valores para el factor de calidad la tasa va aumentando considerablemente cada vez más, a la vez que el error, pero no a la misma medida. Aún con el factor de calidad máximo (200) obtenemos un MSE bastante bajo y una tasa de compresión bastante alta. Todo esto indica que la compresión de esta imagen es fácil. Esto puede explicarse con la gran pared blanca que ocupa gran parte de la imagen, que reduce la información que debe guardarse necesariamente para reducir el error y mantener la imagen lo más fiel a la original.
+Podemos observar que la Img01.bmp es una imagen muy comprimible, ya que desde un principio nos comienza dando una tasa de compresión bastante buena y un error bastante bajo. De `caliQ=30` a `caliQ=200`, el RC por defecto subió del 94.0882% al 98.2610%, mientras que el MSE pasó de 13.6110 a 55.3873. Entre 150 y 200 tan solo se ganó 0.3010% de RC, mientras que el MSE aumentó bastante, con un aumento de 9.2587. Con la compresión a medida, se obtiene un aumento del 0.2%-0.4% de RC conforme va aumentando el caliQ respecto a la compresión por defecto. Esta alta tasa de compresión se debe al fondo blanco simple que cubre la gran parte de la imagen, mientras que, el error obtenido se puede atribuir mayormente a los detalles y contornos precisos de la bicicleta y la rejilla de la pared, los cuales, con valores altos de caliQ, comienzan a ser poco distinguibles y muy borrosos.
 
 ## Img06 · Pintura de pianista
 
-Se ha elegido la imagen *Img06.bmp* para ver como actua el algoritmo de cuantificación y compresión ante una imagen con bastantes más matices y colores distintos, y un tamaño más reducido. La gran variedad de tonalidades hará más complicada una compresión mayor sin errores.
+Se ha elegido la imagen *Img06.bmp* para ver como actua el algoritmo de cuantización y compresión ante una imagen con bastantes más matices y colores distintos, y un tamaño más reducido. La gran variedad de tonalidades hará más complicada una compresión mayor sin errores.
 
 <a name="Datos_Img06"></a>
 <p align="center">
@@ -453,7 +453,7 @@ Se ha elegido la imagen *Img06.bmp* para ver como actua el algoritmo de cuantifi
 
 <p align="center"><em>Figura 31. Relación RC MSE de Img06.bmp</em></p>
 
-Esta imagen, al tener más matices de colores y más complejidad, es más dificil de comprimir por la gran cantidad de información que debe agrupar. Esto se refleja en una menor tasa de compresión y un mayor MSE. El incremento de MSE en esta imagen es mucho más pronunciado que en la imagen anterior y su tasa de compresión más reducida. Tambien observamos muchisima menor diferencia entre las tasas de compresión de la versión con compresión por defecto y la versión con compresión a medida.
+Esta imagen, al tener más matices de colores, una mayor cantidad de contornos, más complejidad, es más dificil de comprimir por la gran cantidad de información que debe agrupar. Con `caliQ=200`, esta imagen alcanzó un 96.4331% de tasa de compresión en la compresión por defecto, y un MSE de 132.2446. Si comparamos estos valores con la Img01, podemos observar que se ha obtenido menor compresión y un error mucho más alto. Podemos ver este comportamiento para el resto de factores de calidad, donde se obtiene una tasa de compresión ligeramente menor, y un error mucho más alto que en la imagen anterior. La gran variedad de contrastes de colores y los contornos por toda la imagen son la causa principal de dichos resultados, ya que son elementos con mucha información que son difíciles de comprimir minimizando errores..
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
