@@ -725,4 +725,4 @@ En resumen, gracias a los elementos y métodos utilizados, los resultados obteni
 - Wikipedia, Transformada de coseno discreta. *Ultima consulta: 05/12/2026* [Definición y propiedades de DCT](https://es.wikipedia.org/wiki/Transformada_de_coseno_discreta)
 - Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Guion del proyecto final*. Material de la asignatura.
 - Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Presentación del proyecto final*. Material de la asignatura.
-- Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Presentación del proyecto final*. Material de la asignatura.
+- Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Práctica 4. Compresión de imágenes. Biblioteca de imágenes y código base*. Material de la asignatura.
