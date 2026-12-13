@@ -19,7 +19,7 @@
    - [Selección de imágenes y factores de calidad](#32-selección-de-imágenes-y-factores-de-calidad)
    - [Procedimiento y medidas](#33-procedimiento-y-medidas)
 4. [Resultados experimentales](#4-resultados-experimentales)
-   - [Resultados por imagen](#41-Imágenes)
+   - [Resultados por imagen](#41-imágenes)
    - [Comparación entre imágenes](#42-comparación-entre-imágenes)
 5. [Conclusiones](#5-conclusiones)
 6. [Bibliografía](#6-bibliografía)
@@ -92,7 +92,7 @@ Para una misma imagen se espera obtener el mismo error cuadrático, ya que se ob
 
 Para la primera imagen, se ha documentado más detalladamente, con imagenes y explicaciones, el proceso de recolección de datos y análisis para demostrar los pasos a seguir y la interpretación de los datos obtenidos con más precisión. 
 
-# 4. Resultados experimentales
+## 4. Resultados experimentales
 
 ### 4.1. Imágenes
 
@@ -688,18 +688,18 @@ Destacamos la `Img21.bmp`, que ha conseguido unas tasas de compresión bastante 
 
 De todo este análisis, podemos determinar lo siguiente:
 
-- **Factores que facilitan la compresión de las imágenes:** Elementos con pocos detalles y poca variedad que predominan en la imagen, poco contraste de color, pocas formas poco variadas, pocos contornos, bitmaps grandes, etc... Estos factores facilitan la compresión ya que no proporcionan mucha información, por lo que no se requiere tanta información y se pueden comprimir más.
+- **Factores que facilitan la compresión de las imágenes:** Elementos con pocos detalles y poca variedad que predominan en la imagen, poco contraste de color, pocas formas poco variadas, pocos contornos, etc... Estos factores facilitan la compresión ya que no proporcionan mucha información, por lo que no se requiere tanta información y se pueden comprimir más.
 
-- **Factores que dificultan la compresión de las imágenes:** Elementos con muchos detalles muy definidos, gran variedad de formas e irregularidades, gran variedad de colores y tonalidades, muchos contornos que separan formas y elementos muy distintos, bitmaps pequeños, etc... A diferencia de los factores anteriores, estos proporcionan más información necesaria para la representación de la imagen, por lo que su compresión resulta más compleja y, si se comprime demasiado, el error puede aumentar mucho.
+- **Factores que dificultan la compresión de las imágenes:** Elementos con muchos detalles muy definidos, gran variedad de formas e irregularidades, gran variedad de colores y tonalidades, muchos contornos que separan formas y elementos muy distintos, etc... A diferencia de los factores anteriores, estos proporcionan más información necesaria para la representación de la imagen, por lo que su compresión resulta más compleja y, si se comprime demasiado, el error puede aumentar mucho.
 
 Compararemos más las `Img11.bmp`, `Img15.bmp` e `Img21.bmp`. Como podemos ver, estas tres imágenes representan el mismo escenario de un barco en la arena, pero la imagen 11 posee un bitmap de 8 bits, la imagen 15 está representada en su totalidad en blanco y negro, y la imagen 21 posee un bitmap de 24 bits. Esto da lugar a diferencias en el proceso de compresión/descompresión de estas imágenes. Respecto a la imagen 11 y la 15, la imagen 15 obtiene mejores resultados en general, consiguiendo reducir considerablemente el error cuadrático medio y aumentar la tasa de compresión. Respecto a la imagen 11 y 21, la imagen 21 obtiene mejores resultados, obteniendo una mejora en el error cuadrático medio similar a la obtenida respecto a la imágen 15, pero obteniendo una mejora substancial en la tasa de compresión. Respecto a la imagen 15 y 21, no puede determinarse a una de estas imágenes como "la mejor", ya que la imagen 15 obtiene el menor error cuadrático, mientras que la imagen 21 obtiene las mejores tasas de compresión.
 
-<a name="Gráfico_Img21"></a>
+<a name="Gráfico_Img11-15-21"></a>
 <p align="center">
   <img src="Images/Img11-15-21_graph.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 51. Relación RC MSE de Img21.bmp</em></p>
+<p align="center"><em>Figura 53. Relación RC MSE de Img11, Img15 e Img21</em></p>
 
 Puesto que la imagen 11 obtiene los peores resultados, la tomaremos como referencia para ver que han mejorado las otras dos imágenes.
 
@@ -722,9 +722,7 @@ En resumen, gracias a los elementos y métodos utilizados, los resultados obteni
 
 ## 6. Bibliografía
 
-- Wikipedia, Transformadad de coseno discreta. [Definición y propiedades de DCT](https://es.wikipedia.org/wiki/Transformada_de_coseno_discreta)
+- Wikipedia, Transformada de coseno discreta. *Ultima consulta: 05/12/2026* [Definición y propiedades de DCT](https://es.wikipedia.org/wiki/Transformada_de_coseno_discreta)
 - Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Guion del proyecto final*. Material de la asignatura.
 - Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Presentación del proyecto final*. Material de la asignatura.
-- ImageMagick. Documentación de las opciones de codificación JPEG. [Referencia de línea de comandos](https://imagemagick.org/command-line-options/#quality)
-- MathWorks. Medición de la similitud estructural. [Documentación de SSIM](https://www.mathworks.com/help/images/ref/ssim.html)
-
+- Universidad de Murcia, Compresión Multimedia. *Compresión de imágenes basada en DCT: estudio experimental. Presentación del proyecto final*. Material de la asignatura.
