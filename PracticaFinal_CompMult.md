@@ -26,7 +26,7 @@
 
 ## 1. Resumen
 
-[Completar al final en un párrafo breve. Indicar el objetivo, el alcance real de las pruebas y el hallazgo principal con un dato representativo.]
+En el siguiente estudio se analizarán procesos de compresión y descompresión por Huffman basados en DCT. Se realizará un análisis sobre 6 imágenes distintas utilizando 6 factores de calidad distintos para la compresión y se utilizarán 2 modelos de compresión distintos, uno con tablas de Huffman por defecto, y otro con tablas de Huffman a medida. Se realiará con el objetivo de observar como distintos factores y propiedades de las imágenes afectan a los algoritmos de compresión y a su capacidad de comprimir la información reduciendo los errores.
 
 ## 2. Introducción
 
@@ -674,13 +674,45 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 ### 4.2. Comparación entre imágenes
 
-- **Cuantización** · [Identificar las imágenes con mayor o menor cambio de MSE al variar caliQ. Relacionar los datos con el contenido visual y citar tablas o figuras concretas.]
-- **Huffman** · [Comprobar si ambos métodos reconstruyen con el mismo MSE al fijar imagen y caliQ. Si hay diferencias en RC, explicar la contribución de la longitud de los códigos y del espacio ocupado por las tablas a medida.]
-- **Contenido y calidad visual** · [Comparar cuantitativa y cualitativamente imágenes con texturas, contraste o dimensiones diferentes. Identificar dónde se pierde detalle o aparecen artefactos, si se observaron.]
+Si observamos todas las imágenes de forma global, podemos destacar a las imágenes `Img01.bmp`, `Img15.bmp`, `Img11.bmp` e `Img09.bmp`. Las imágenes 1 y 15 son destacables por tener la mayor tasa de compresión y el menor error cuadrático medio de todas las imágenes respectivamente, mientas que las imágenes 11 y 9 destacan por las razones opuestan, poseen respectivamente las tasas de compresión más pequeñas y los errores cuadráticos más grandes de todas las imágenes. 
+
+Estos datos son razonables después de observar las imágenes en sí. 
+
+Para las imágenes 1 y 15, vemos que son imágenes que podrían considerarse "fáciles de comprimir". La gran parte de la imagen 1 está compuesta por una gran pared blanca sin matices ni contornos, lo que permite comprimir esa imagen mucho más que las demás, aunque obtiene unos errores más altos debido a los detalles de la bicicleta y la rejilla. Por otro lado, la imagen 15 no tiene ningún color y está representada en su totalidad en blanco y negro, lo que permite obtener unos valores de MSE muy bajos a pesar de no poder alcanzar unas tasas de compresión tan altas debido a los contornos y detalles en las formas de los objetos de la imagen. 
+Podemos sacar que ambas imágenes tienen en común que poseen factores que son fácilmente agrupables, están muy presentes en la imagen y no proporcionan mucha información, ya sea la gran pared blanca en la imagen 1 o la ausencia de color en la imagen 15.
+
+Por otro lado, con las imágenes 11 y 9 ocurre todo lo contrario. La imagen 11 posee las tasas de compresión más bajas de todas las imágenes, principalmente debido a la gran cantidad de detalles que hay presentes en la imagen, junto con que esta imagen sí posee colores más allá del blanco y negro. También cabe destacar su bitmap representado en 8 bit, lo que dificulta la compresión de la imagen. Por otro lado, la imagen 9 no es muy grande ni contiene muchos matices de colores distintos (a diferencia de la 11), pero si se aprecian muchos contornos y formas específicas. Esto hace que se obtengan unos errores muy altos. Algo similar a la imagen 9 ocurre con la imagen 6, ya que, al ser esta imagen 6 una imagen con muchos contornos, formas distintas, matices de colores distintos, y muchos detalles y altos contrastes, se obtienen unos errores cuadráticos medios muy altos.
+De todo esto, podemos determinar que estás imágenes 11, 9 y 6 son imágenes que poseen factores difíciles de comprimir, ya sean muchos detalles, altos contrastes de colores y formas, muchas formas distintas y muchos bordes y elementos distintos.
+
+Destacamos la `Img21.bmp`, que ha conseguido unas tasas de compresión bastante altas mientras mantiene unos errores relativamente bajos. La imagen 21 a primera vista es básicamente la imagen 11, sin embargo, la imagen 21 posee un bitmap mucho mayor, ya que es de 24 bits en lugar de 8 bits que posee el bitmap de la imagen 11. Al utilizar un bitmap mucho mayor para representar la misma imágen, es mucho más facil de comprimir, por lo que se alcanzan tasas de compresión mucho más altas y se obtienen compresiones de tamaños similares a las obtenidas al comprimir la imagen 11, puesto que buscan representar practicamente la misma información de la forma más comprimida posible.
+
+De todo este análisis, podemos determinar lo siguiente:
+
+- **Factores que facilitan la compresión de las imágenes:** Elementos con pocos detalles y poca variedad que predominan en la imagen, poco contraste de color, pocas formas poco variadas, pocos contornos, bitmaps grandes, etc... Estos factores facilitan la compresión ya que no proporcionan mucha información, por lo que no se requiere tanta información y se pueden comprimir más.
+
+- **Factores que dificultan la compresión de las imágenes:** Elementos con muchos detalles muy definidos, gran variedad de formas e irregularidades, gran variedad de colores y tonalidades, muchos contornos que separan formas y elementos muy distintos, bitmaps pequeños, etc... A diferencia de los factores anteriores, estos proporcionan más información necesaria para la representación de la imagen, por lo que su compresión resulta más compleja y, si se comprime demasiado, el error puede aumentar mucho.
+
+Compararemos más las `Img11.bmp`, `Img15.bmp` e `Img21.bmp`. Como podemos ver, estas tres imágenes representan el mismo escenario de un barco en la arena, pero la imagen 11 posee un bitmap de 8 bits, la imagen 15 está representada en su totalidad en blanco y negro, y la imagen 21 posee un bitmap de 24 bits. Esto da lugar a diferencias en el proceso de compresión/descompresión de estas imágenes. Respecto a la imagen 11 y la 15, la imagen 15 obtiene mejores resultados en general, consiguiendo reducir considerablemente el error cuadrático medio y aumentar la tasa de compresión. Respecto a la imagen 11 y 21, la imagen 21 obtiene mejores resultados, obteniendo una mejora en el error cuadrático medio similar a la obtenida respecto a la imágen 15, pero obteniendo una mejora substancial en la tasa de compresión. Respecto a la imagen 15 y 21, no puede determinarse a una de estas imágenes como "la mejor", ya que la imagen 15 obtiene el menor error cuadrático, mientras que la imagen 21 obtiene las mejores tasas de compresión.
+
+Puesto que la imagen 11 obtiene los peores resultados, la tomaremos como referencia para ver que han mejorado las otras dos imágenes.
+
+La imagen 15 obtiene mejores tasas de compresión, pero principalmente cabe destacar su reducción en el error medio cuadrático, cuyos valores son los más pequeños de todos los análisis realizados en la investigación. [explicar por que esto baja el error]
+
+La imagen 21 obtiene tanto errores muy bajos como tasas de compresión muy altas. En este caso, parece ser todo a causa del bitmap, el cual es un bitmap de 24 bits, en lugar del bitmap de 8 bits de la imagen 11. Al utilizarse una estructura de mayor tamaño para representar la misma información, se puede comprimir mucho más, lo que da lugar a tasas de compresión más altas. [explicar porque esto baja el error]
+
+
+
+Finalmente, podemos observar que en todos los análisis realizados, la compresión a medida da mejores resulados que la compresión por defecto,
 
 ## 5. Conclusiones
 
-[Resumir el resultado principal sobre el compromiso entre ahorro y error y qué diferencia se observó entre los dos métodos. Referirse a resultados concretos y delimitar la conclusión al conjunto estudiado. Destacar las aportaciones originales si se realizaron.]
+Se han analizado las 6 imágenes `Img01`, `Img06`, `Img09`, `Img11`, `Img15`y `Img21`, con los factores de calidad 30, 50, 80, 100, 150 y 200. 
+
+Se han recopilado las tasas de compresión y los errores cuadráticos medios obtenidos a través de los procesos de compresión/descompresión de cada una de las imágenes y cada uno de los factores de calidad, utilizando ambos modelos de compresión (por defecto y a medida).
+
+Gracias ha estos resultados, se ha podido estudiar el funcionamiento de los compresores y su comportamiento ante distintas imágenes con distintos elementos y propiedades, así como ante distintos factores de calidad. Se han podido estudiar que propiedades y factores de las imágenes afectan a la compresión, como lo hace cada uno, en que medida y a que parámetros afectan. Las imágenes seleccionadas han permitido el estudio de muchos factores, ya sean la complejidad de los elementos de la imagen, la variedad de colores y tonalidades, la cantidad de formas en la imagen, y el tamaño de la representación de su información, entre otros.
+
+En resumen, gracias a los elementos y métodos utilizados, los resultados obtenidos y los análisis realizados sobre dichos resultados, se ha podido alcanzar un mejor entendimiento acerca de los métodos de compresión de imágenes y los distintos factores que pueden influir en dichos métodos de compresión.
 
 ## 6. Bibliografía
 
