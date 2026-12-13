@@ -1,6 +1,6 @@
 # Práctica Final | Compresión de imágenes basada en DCT
 
-- **Asignatura** Comprensión Multimedia  
+- **Asignatura** Compresión Multimedia 
 - **Curso:** 4.º del Grado en Ingeniería Informática - 2026/2027  
 - **Estudiante:** 
     - **Nombre:** Salvador Martínez Sánchez 
@@ -88,7 +88,7 @@ Para una misma imagen se espera obtener el mismo error cuadrático, ya que se ob
 
 1. Por cada una de las imágenes, comprimir y descomprimir 6 veces utilizando los 6 factores de calidad por cada una de las dos variantes (dflt -> por defecto, custom -> a medida).
 2. Obtener el RC y el MSE de cada compresión/descompresión utilizando las funciones jcom_dflt y jdes_dflt para la compresión y descompresión por defecto respectivamente, y las funciones jcom_custom y jdes_custom para la compresión y descompresión a medida respectivamente.
-3. Comprobar que, por cada compresión/descompresión, la compresión por jcom devuelve el mismo valor de RC que la descompresión por jdes para el mismo modelo, la misma imagen y el mismo factor de calidad, y para cada modelo (dflt y custom), sus funciones jdes respectivas devuelven el mismo MSE.
+3. Comprobar que, por cada compresión/descompresión, la compresión por jcom devuelve el mismo valor de RC que la descompresión por jdes para el mismo modelo, la misma imagen y el mismo factor de calidad, y para cada modelo (dflt y custom), sus funciones jdes respectivas devuelven el mismo MSE para la misma imagen y mismo factor de calidad.
 4. Organizar los valores en una tabla, generar un gráfico con semilogy con escala logaritmica para representar la relación entre el RC y el MSE para los distintos factores de calidad y ambos modelos. 
 5. Mostrar al final una comparación demostrativa de una imagen que ha pasado por el proceso de compresión/decompresión con caliQ = 200 con la imagen original.
 
@@ -104,7 +104,7 @@ Se ha elegido la imagen *Img01.bmp* ya que es una imagen en la que se muestra un
 
 <a name="Datos_Img01"></a>
 <p align="center">
-  <img src="Images/Img01.bmp" heigth="400">
+  <img src="Images/Img01.bmp" heigh="400">
 </p>
 
 <a name="Datos_Img01"></a>
@@ -129,7 +129,7 @@ Vemos que con la compresión por defecto utilizando un factor de calidad de 30. 
 
 <a name="Comparación caliq30 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq30_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq30_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 3. Comparación imagen original/descomprimida dflt</em></p>
@@ -151,7 +151,7 @@ Ahora, utilizando la compresión a medida, vemos que obtenemos una mayor tasa de
 
 <a name="Comparación caliq30 custom"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq30_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq30_custom.png" width="400" heigth="400">
 </p>
 
 
@@ -174,7 +174,7 @@ Ahora, con la compresión por defecto con un factor de calidad de 50, obtenemos 
 
 <a name="Comparación caliq50 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq50_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq50_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 7. Comparación imagen original/descomprimida dflt</em></p>
@@ -195,7 +195,7 @@ Se obtiene una vez más una tasa ligeramente mayor pero un MSE igual al de la co
 
 <a name="Comparación caliq50 custom"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq50_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq50_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 9. Comparación imagen original/descomprimida custom</em></p>
@@ -217,7 +217,7 @@ La compresión con caliQ 80 obtiene mayores tasas y MSE que el factor de calidad
 
 <a name="Comparación caliq80 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq80_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq80_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 11. Comparación imagen original/descomprimida dflt</em></p>
@@ -238,7 +238,7 @@ Se obtienen resultados esperados observando el patron de ligero incremento de RC
 
 <a name="Comparación caliq80 custom"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq80_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq80_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 13. Comparación imagen original/descomprimida custom</em></p>
@@ -260,7 +260,7 @@ Obtenemos un incremento esperado, aunque en menor proporción que los factores d
 
 <a name="Comparación caliq100 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq100_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq100_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 15. Comparación imagen original/descomprimida dflt</em></p>
@@ -280,7 +280,7 @@ Se obtiene un incremento de RC respecto al por defecto muy ligeramente superior 
 
 <a name="Comparación caliq100 custom"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq100_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq100_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 17. Comparación imagen original/descomprimida custom</em></p>
@@ -302,7 +302,7 @@ Obtenemos un incremento, como era de esperar, tanto para MSE como para RC. El in
 
 <a name="Comparación caliq150 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq150_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq150_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 19. Comparación imagen original/descomprimida dflt</em></p>
@@ -323,7 +323,7 @@ Se obtiene un incremento respecto a la opción por defecto esperado.
 
 <a name="Comparación caliq150 custom"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq150_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq150_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 21. Comparación imagen original/descomprimida custom</em></p>
@@ -345,7 +345,7 @@ Volvemos a obtener un considerable incremento tanto en RC como en MSE al haber u
 
 <a name="Comparación caliq200 dflt"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq200_dflt.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq200_dflt.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 23. Comparación imagen original/descomprimida dflt</em></p>
@@ -366,7 +366,7 @@ Se obtiene un incremento respecto a la opción por defecto esperado.
 
 <a name="Comparación caliq200 custom"></a>
 <p align="center">
-  <img src="Images/Img01_Caliq200_custom.png" width="400" heigth="400">
+  <img src="Images/Img01_caliq200_custom.png" width="400" heigth="400">
 </p>
 
 <p align="center"><em>Figura 25. Comparación imagen original/descomprimida custom</em></p>
@@ -397,7 +397,7 @@ Se aprecia una imagen casi igual de borrosa que con la descompresión por defect
 
 <p align="center"><em>Figura 27. Relación RC MSE de Img01.bmp</em></p>
 
-Podemos observar que la Img01.bmp es una imagen muy comprimible, ya que desde un principio nos comienza dando una tasa de compresión bastante buena y un error bastante bajo. De `caliQ=30` a `caliQ=200`, el RC por defecto subió del 94.0882% al 98.2610%, mientras que el MSE pasó de 13.6110 a 55.3873. Entre 150 y 200 tan solo se ganó 0.3010% de RC, mientras que el MSE aumentó bastante, con un aumento de 9.2587. Con la compresión a medida, se obtiene un aumento del 0.2%-0.4% de RC conforme va aumentando el caliQ respecto a la compresión por defecto. Esta alta tasa de compresión se debe al fondo blanco simple que cubre la gran parte de la imagen, mientras que, el error obtenido se puede atribuir mayormente a los detalles y contornos precisos de la bicicleta y la rejilla de la pared, los cuales, con valores altos de caliQ, comienzan a ser poco distinguibles y muy borrosos.
+Podemos observar que la Img01.bmp es una imagen muy comprimible, ya que desde un principio nos comienza dando una tasa de compresión bastante buena y un error bastante bajo. De `caliQ=30` a `caliQ=200`, el RC por defecto subió del 94.0882% al 98.2610%, mientras que el MSE pasó de 13.6110 a 55.3873. Entre 150 y 200 tan solo se ganó 0.3010% de RC, mientras que el MSE aumentó bastante, con un aumento de 9.2587. Con la compresión a medida, se obtiene un aumento del 0.2%-0.4% de RC conforme va aumentando el caliQ respecto a la compresión por defecto. Esta alta tasa de compresión se debe al fondo blanco simple que cubre la gran parte de la imagen, mientras que, el error obtenido se puede atribuir mayormente a los detalles y contornos precisos de la bicicleta y la rejilla de la pared, los cuales, con valores altos de caliQ, comienzan a verse poco distinguibles y nitidos, y muy borrosos.
 
 ## Img06 · Pintura de pianista
 
@@ -442,7 +442,7 @@ Se ha elegido la imagen *Img06.bmp* para ver como actua el algoritmo de cuantiza
 
 <p align="center"><em>Figura 31. Relación RC MSE de Img06.bmp</em></p>
 
-Esta imagen, al tener más matices de colores, una mayor cantidad de contornos, más complejidad, es más dificil de comprimir por la gran cantidad de información que debe agrupar. Con `caliQ=200`, esta imagen alcanzó un 96.4331% de tasa de compresión en la compresión por defecto, y un MSE de 132.2446. Si comparamos estos valores con la Img01, podemos observar que se ha obtenido menor compresión y un error mucho más alto. Podemos ver este comportamiento para el resto de factores de calidad, donde se obtiene una tasa de compresión ligeramente menor, y un error mucho más alto que en la imagen anterior. La gran variedad de contrastes de colores y los contornos por toda la imagen son la causa principal de dichos resultados, ya que son elementos con mucha información que son difíciles de comprimir minimizando errores.
+Esta imagen, al tener más contrastes, una mayor cantidad de contornos, más complejidad, es más dificil de comprimir por la gran cantidad de información que debe agrupar. Con `caliQ=200`, esta imagen alcanzó un 96.4331% de tasa de compresión en la compresión por defecto, y un MSE de 132.2446. Si comparamos estos valores con la Img01, podemos observar que se ha obtenido menor compresión y un error mucho más alto. Podemos ver este comportamiento para el resto de factores de calidad, donde se obtiene una tasa de compresión ligeramente menor, y un error mucho más alto que en la imagen anterior. La gran variedad de contrastes de colores y los contornos por toda la imagen son la causa principal de dichos resultados, ya que son elementos con mucha información que son difíciles de comprimir minimizando errores.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -462,7 +462,7 @@ Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy peque
   <img src="Images/Img09.bmp" heigth="400">
 </p>
 
-<p align="center"><em>Figura 32. Img09.bmp</em></p>
+<p align="center"><em>Figura 33. Img09.bmp</em></p>
 
 
 <a name="Datos_Img09"></a>
@@ -470,7 +470,7 @@ Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy peque
   <img src="Images/Datos_Img09.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 33. Datos Img09.bmp</em></p>
+<p align="center"><em>Figura 34. Datos Img09.bmp</em></p>
 
 <a name="tabla-2"></a>
 
@@ -489,16 +489,16 @@ Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy peque
 | 200 | 97.4538 | 151.1946 | 97.8024 | 151.1946 |
 </p>
 
-<p align="center"><em>Figura 34. MSE frente a RC para Img09 con tablas Huffman por defecto y a medida.</em></p>
+<p align="center"><em>Figura 35. MSE frente a RC para Img09 con tablas Huffman por defecto y a medida.</em></p>
 
 <a name="Gráfico_Img09"></a>
 <p align="center">
   <img src="Images/Img09_graph.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 35. Relación RC MSE de Img09.bmp</em></p>
+<p align="center"><em>Figura 36. Relación RC MSE de Img09.bmp</em></p>
 
-Esta imagen, a pesar de parecer simple y tener un tamaño muy pequeño, al comprimirla, obtuvo el error más alto de todas las imágenes, con valores de MSE entre 42.5397 y 151.1946. Igualmente, se alcanzó una alta tasa de compresión utilizando la compresión por defecto, llegando a valer dicha tasa 97.4538% con `caliQ=200`. Esta alta compresión junto con el alto error se produce a causa de una combinación de la baja resolución de la imagen junto con todos los pequeños detalles y contornos que posee. Con la compresión a medida se obtuvieron mejoras en la tasa de compresión similares a las obtenidas con la Img01, con unos aumentos en la tasa de compresión de 0.1%-0.35%.
+Esta imagen, a pesar de parecer simple y tener un tamaño muy pequeño, al comprimirla, obtuvo el error más alto de todas las imágenes, con valores de MSE entre 42.5397 y 151.1946. Igualmente, se alcanzó una alta tasa de compresión utilizando la compresión por defecto, llegando a valer dicha tasa 97.4538% con `caliQ=200`. Esta alta compresión junto con el alto error se produce a causa de todos los pequeños detalles y contornos que posee. Con la compresión a medida se obtuvieron mejoras en la tasa de compresión similares a las obtenidas con la Img01, con unos aumentos en la tasa de compresión de 0.1%-0.35%.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -507,7 +507,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
   <img src="Images/Img09_caliq200_dflt.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 36. Comparación imagen original/descomprimida con caliQ = 200</em></p>
+<p align="center"><em>Figura 37. Comparación imagen original/descomprimida con caliQ = 200</em></p>
 
 ## Img11 · Barco en la arena
 
@@ -518,7 +518,7 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
   <img src="Images/Img11.bmp" heigth="400">
 </p>
 
-<p align="center"><em>Figura 37. Img11.bmp</em></p>
+<p align="center"><em>Figura 38. Img11.bmp</em></p>
 
 
 <a name="Datos_Img11"></a>
@@ -526,7 +526,7 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
   <img src="Images/Datos_Img11.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 38. Datos Img11.bmp</em></p>
+<p align="center"><em>Figura 39. Datos Img11.bmp</em></p>
 
 <a name="tabla-2"></a>
 
@@ -545,14 +545,14 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
 | 200 | 91.7630 | 82.6956 | 92.8032 | 82.6956 |
 </p>
 
-<p align="center"><em>Figura 39. MSE frente a RC para Img11 con tablas Huffman por defecto y a medida.</em></p>
+<p align="center"><em>Figura 40. MSE frente a RC para Img11 con tablas Huffman por defecto y a medida.</em></p>
 
 <a name="Gráfico_Img11"></a>
 <p align="center">
   <img src="Images/Img11_graph.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 40. Relación RC MSE de Img11.bmp</em></p>
+<p align="center"><em>Figura 41. Relación RC MSE de Img11.bmp</em></p>
 
 Está imagen es una imagen mucho más compleja, con muchos elementos y detalles por todas partes. Es por esto que se observa que se obtiene una menor tasa de compresión. El compresor determina mucha información importante que no puede ignorar, por lo que se le hace más dificil comprimir mucho la imagen, y se obtienen menores tasas que las anteriores imágenenes, sobre todo para factores de calidad bajos. Por otro lado, no se observan valores de MSE muy altos teniendo en cuenta la gran cantidad de detalles que se pueden perder. Esto se debe a las reducidas tasas de compresión. Al comprimir menos la imagen, se mantienen más información, lo que permite restaurar la imagen con mayor fidelidad a pesar de la complejidad de esta. En cuanto a la compresión a medida, observamos que conforme va creciendo el factor de calidad, va aumentando la diferencia con la tasa de compresión de la compresión por defecto, mostrando que la compresión a medida realiza un mucho mejor trabajo, sobre todo cuando se intentan alcanzar altas tasas de compresión.
 
@@ -563,7 +563,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
   <img src="Images/Img11_caliq200_dflt.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 41. Comparación imagen original/descomprimida con caliQ = 200</em></p>
+<p align="center"><em>Figura 42. Comparación imagen original/descomprimida con caliQ = 200</em></p>
 
 ## Img15 · Barco en la arena blanco y negro
 
@@ -574,7 +574,7 @@ Se ha elegido la imagen *Img15.bmp* ya que es una imagen ya analizada salvo que 
   <img src="Images/Img15.bmp" heigth="400">
 </p>
 
-<p align="center"><em>Figura 42. Img15.bmp</em></p>
+<p align="center"><em>Figura 43. Img15.bmp</em></p>
 
 
 <a name="Datos_Img15"></a>
@@ -582,7 +582,7 @@ Se ha elegido la imagen *Img15.bmp* ya que es una imagen ya analizada salvo que 
   <img src="Images/Datos_Img15.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 43. Datos Img15.bmp</em></p>
+<p align="center"><em>Figura 44. Datos Img15.bmp</em></p>
 
 <a name="tabla-2"></a>
 
@@ -601,14 +601,14 @@ Se ha elegido la imagen *Img15.bmp* ya que es una imagen ya analizada salvo que 
 | 200 | 92.6466 | 53.2369 | 93.8397 | 53.2369 |
 </p>
 
-<p align="center"><em>Figura 44. MSE frente a RC para Img15 con tablas Huffman por defecto y a medida.</em></p>
+<p align="center"><em>Figura 45. MSE frente a RC para Img15 con tablas Huffman por defecto y a medida.</em></p>
 
 <a name="Gráfico_Img15"></a>
 <p align="center">
   <img src="Images/Img15_graph.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 45. Relación RC MSE de Img15.bmp</em></p>
+<p align="center"><em>Figura 46. Relación RC MSE de Img15.bmp</em></p>
 
 Podemos observar que se obtienen valores bastante bajos de error cuadrático y valores ligeramente superiores de la tasa de compresión. Esta imagen resulta más facil de comprimir, ya que no tiene ningún tipo de crominancia, la imagen está en blanco y negro. Podemos observar que la compresión a medida obtiene unas tasas de compresión mucho mayores que la compresión por defecto, lo que da a entender que esta compresión a medida resulta muy efectiva en la compresión de este tipo de imágenes sin crominancia.
 
@@ -619,7 +619,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
   <img src="Images/Img15_caliq200_dflt.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 46. Comparación imagen original/descomprimida con caliQ = 200</em></p>
+<p align="center"><em>Figura 47. Comparación imagen original/descomprimida con caliQ = 200</em></p>
 
 ## Img21 · Barco en la arena con mayor bitmap
 Se ha elegido la imagen *Img21.bmp* ya que es, una vez más, una imagen ya analizada anteriormente, salvo que aquí tiene un bitmap mucho más grande. Observaremos como afecta esto a la compresión.
@@ -629,7 +629,7 @@ Se ha elegido la imagen *Img21.bmp* ya que es, una vez más, una imagen ya anali
   <img src="Images/Img21.bmp" heigth="400">
 </p>
 
-<p align="center"><em>Figura 47. Img21.bmp</em></p>
+<p align="center"><em>Figura 48. Img21.bmp</em></p>
 
 
 <a name="Datos_Img21"></a>
@@ -637,7 +637,7 @@ Se ha elegido la imagen *Img21.bmp* ya que es, una vez más, una imagen ya anali
   <img src="Images/Datos_Img21.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 48. Datos Img21.bmp</em></p>
+<p align="center"><em>Figura 49. Datos Img21.bmp</em></p>
 
 
 ### Tabla Img21
@@ -654,14 +654,14 @@ Se ha elegido la imagen *Img21.bmp* ya que es, una vez más, una imagen ya anali
 | 200 | 97.2787 | 67.0130 | 97.6282 | 67.0130 |
 </p>
 
-<p align="center"><em>Figura 49. MSE frente a RC para Img21 con tablas Huffman por defecto y a medida.</em></p>
+<p align="center"><em>Figura 50. MSE frente a RC para Img21 con tablas Huffman por defecto y a medida.</em></p>
 
 <a name="Gráfico_Img21"></a>
 <p align="center">
   <img src="Images/Img21_graph.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 50. Relación RC MSE de Img21.bmp</em></p>
+<p align="center"><em>Figura 51. Relación RC MSE de Img21.bmp</em></p>
 
 Podemos observar que, a pesar de ser, a primera vista, la misma imagen que la imagen 11, se obtienen valores de MSE mucho menores y tasas de compresión mucho más altas, esto es debido al mayor tamaño del mapa de bits, que facilita la compresión de la imagen. El comportamiento de la compresión a medida en comparación a la compresión por defecto sigue siendo el mismo que el de la imagen 11.
 
@@ -672,7 +672,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
   <img src="Images/Img21_caliq200_dflt.png" heigth="400">
 </p>
 
-<p align="center"><em>Figura 51. Comparación imagen original/descomprimida con caliQ = 200</em></p>
+<p align="center"><em>Figura 52. Comparación imagen original/descomprimida con caliQ = 200</em></p>
 
 ### 4.2. Comparación entre imágenes
 
