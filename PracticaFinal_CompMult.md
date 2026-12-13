@@ -26,7 +26,7 @@
 
 ## 1. Resumen
 
-En el siguiente estudio se analizarán procesos de compresión y descompresión por Huffman basados en DCT. Se realizará un análisis sobre 6 imágenes distintas utilizando 6 factores de calidad distintos para la compresión y se utilizarán 2 modelos de compresión distintos, uno con tablas de Huffman por defecto, y otro con tablas de Huffman a medida. Se realiará con el objetivo de observar como distintos factores y propiedades de las imágenes afectan a los algoritmos de compresión y a su capacidad de comprimir la información reduciendo los errores.
+En el siguiente estudio se analizaron procesos de compresión y descompresión por Huffman basados en DCT. Se realizó un análisis sobre 6 imágenes distintas utilizando 6 factores de calidad distintos para la compresión, y se utilizó 2 modelos de compresión distintos, uno con tablas de Huffman por defecto, y otro con tablas de Huffman a medida. Se realizó con el objetivo de observar como distintos factores y propiedades de las imágenes afectan a los algoritmos de compresión y a su capacidad de comprimir la información reduciendo los errores.
 
 ## 2. Introducción
 
@@ -676,7 +676,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 Si observamos todas las imágenes de forma global, podemos destacar a las imágenes `Img01.bmp`, `Img15.bmp`, `Img11.bmp` e `Img09.bmp`. Las imágenes 1 y 15 son destacables por tener la mayor tasa de compresión y el menor error cuadrático medio de todas las imágenes respectivamente, mientas que las imágenes 11 y 9 destacan por las razones opuestan, poseen respectivamente las tasas de compresión más pequeñas y los errores cuadráticos más grandes de todas las imágenes. 
 
-Estos datos son razonables después de observar las imágenes en sí. 
+Estos datos son razonables después de observar las imágenes en sí.
 
 Para las imágenes 1 y 15, vemos que son imágenes que podrían considerarse "fáciles de comprimir". La gran parte de la imagen 1 está compuesta por una gran pared blanca sin matices ni contornos, lo que permite comprimir esa imagen mucho más que las demás, aunque obtiene unos errores más altos debido a los detalles de la bicicleta y la rejilla. Por otro lado, la imagen 15 no tiene ningún color y está representada en su totalidad en blanco y negro, lo que permite obtener unos valores de MSE muy bajos a pesar de no poder alcanzar unas tasas de compresión tan altas debido a los contornos y detalles en las formas de los objetos de la imagen. 
 Podemos sacar que ambas imágenes tienen en común que poseen factores que son fácilmente agrupables, están muy presentes en la imagen y no proporcionan mucha información, ya sea la gran pared blanca en la imagen 1 o la ausencia de color en la imagen 15.
@@ -694,15 +694,21 @@ De todo este análisis, podemos determinar lo siguiente:
 
 Compararemos más las `Img11.bmp`, `Img15.bmp` e `Img21.bmp`. Como podemos ver, estas tres imágenes representan el mismo escenario de un barco en la arena, pero la imagen 11 posee un bitmap de 8 bits, la imagen 15 está representada en su totalidad en blanco y negro, y la imagen 21 posee un bitmap de 24 bits. Esto da lugar a diferencias en el proceso de compresión/descompresión de estas imágenes. Respecto a la imagen 11 y la 15, la imagen 15 obtiene mejores resultados en general, consiguiendo reducir considerablemente el error cuadrático medio y aumentar la tasa de compresión. Respecto a la imagen 11 y 21, la imagen 21 obtiene mejores resultados, obteniendo una mejora en el error cuadrático medio similar a la obtenida respecto a la imágen 15, pero obteniendo una mejora substancial en la tasa de compresión. Respecto a la imagen 15 y 21, no puede determinarse a una de estas imágenes como "la mejor", ya que la imagen 15 obtiene el menor error cuadrático, mientras que la imagen 21 obtiene las mejores tasas de compresión.
 
+<a name="Gráfico_Img21"></a>
+<p align="center">
+  <img src="Images/Img11-15-21_graph.png" heigth="400">
+</p>
+
+<p align="center"><em>Figura 51. Relación RC MSE de Img21.bmp</em></p>
+
 Puesto que la imagen 11 obtiene los peores resultados, la tomaremos como referencia para ver que han mejorado las otras dos imágenes.
 
-La imagen 15 obtiene mejores tasas de compresión, pero principalmente cabe destacar su reducción en el error medio cuadrático, cuyos valores son los más pequeños de todos los análisis realizados en la investigación. [explicar por que esto baja el error]
+La imagen 15 obtiene mejores tasas de compresión, pero principalmente cabe destacar su reducción en el error medio cuadrático, cuyos valores son los más pequeños de todos los análisis realizados en la investigación. Al comprimir esta imagen, se pueden perder detalles, lo que sería el causante de los errores obtenidos, sin embargo, el color permanece constante. Por otro lado, al comprimir la imagen 11, se pueden perder tanto detalles de los objetos, como variaciones de colores, haciendo que se obtenga un error bastante mayor.
 
-La imagen 21 obtiene tanto errores muy bajos como tasas de compresión muy altas. En este caso, parece ser todo a causa del bitmap, el cual es un bitmap de 24 bits, en lugar del bitmap de 8 bits de la imagen 11. Al utilizarse una estructura de mayor tamaño para representar la misma información, se puede comprimir mucho más, lo que da lugar a tasas de compresión más altas. [explicar porque esto baja el error]
+La imagen 21 obtiene tanto errores muy bajos como tasas de compresión muy altas. En este caso, parece ser todo a causa del bitmap, el cual es un bitmap de 24 bits, en lugar del bitmap de 8 bits de la imagen 11. Al utilizarse una estructura de mayor tamaño para representar la misma información, se puede comprimir mucho más, lo que da lugar a tasas de compresión más altas. Por otro lado, la imagen 21, al tener un bitmap más grande, se conservan graduaciones de color más suaves, las cuales sufren menos al cuantizar que los cambios más bruscos de la imagen 11, lo que hace que la imagen 21 tenga un menor error cuadrático.
 
 
-
-Finalmente, podemos observar que en todos los análisis realizados, la compresión a medida da mejores resulados que la compresión por defecto,
+Finalmente, podemos observar que en todos los análisis realizados, la compresión a medida da mejores tasas de compresión para un mismo MSE que la compresión por defecto.
 
 ## 5. Conclusiones
 
