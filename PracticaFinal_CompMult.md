@@ -1,6 +1,6 @@
-# Práctica Final | Comprensión de imágenes basada en DCT
+# Práctica Final | Compresión de imágenes basada en DCT
 
-- **Asignatura** Compresión Multimedia  
+- **Asignatura** Comprensión Multimedia  
 - **Curso:** 4.º del Grado en Ingeniería Informática - 2026/2027  
 - **Estudiante:** 
     - **Nombre:** Salvador Martínez Sánchez 
@@ -20,10 +20,8 @@
    - [Procedimiento y medidas](#33-procedimiento-y-medidas)
    - [Ampliaciones del experimento](#34-ampliaciones-del-experimento)
 4. [Resultados experimentales](#4-resultados-experimentales)
-   - [Resultados por imagen](#41-resultados-por-imagen)
+   - [Resultados por imagen](#41-Imágenes)
    - [Comparación entre imágenes](#42-comparación-entre-imágenes)
-   - [Comparación con JPEG de ImageMagick](#43-comparación-con-jpeg-de-imagemagick)
-   - [Similitud estructural](#44-similitud-estructural)
 5. [Conclusiones](#5-conclusiones)
 6. [Bibliografía](#6-bibliografía)
 7. [Anexo opcional](#7-anexo-opcional)
@@ -96,16 +94,9 @@ Para una misma imagen se espera obtener el mismo error cuadrático, ya que se ob
 
 Para la primera imagen, se ha documentado más detalladamente, con imagenes y explicaciones, el proceso de recolección de datos y análisis para demostrar los pasos a seguir y la interpretación de los datos obtenidos con más precisión. 
 
+# 4. Resultados experimentales
 
-### 3.4. Ampliaciones del experimento
-
-- **Comparación entre grupos** · Calcular la media de RC y MSE por grupo, variante y caliQ. [Indicar cuántas imágenes entran en cada grupo y cómo se controla el efecto de las dimensiones.]
-- **Comparación con ImageMagick** · Utilizar los mismos BMP originales para generar JPEG. Empezar con tres imágenes representativas y probar varios niveles de calidad para que las curvas cubran un intervalo de RC común. Calcular el RC a partir de los bytes del JPEG y el MSE respecto del BMP original. Comparar a tasas de compresión similares y documentar la versión y los ajustes de codificación.
-- **Similitud estructural (SSIM)** · Calcularla sobre la luminancia del original y de las reconstrucciones. Se reutilizan las salidas de la batería principal. [Elegir ejemplos y explicar qué aporta esta medida al interpretar la pérdida de detalle junto con el MSE.]
-
-## 4. Resultados experimentales
-
-## 4.1. Imágenes
+### 4.1. Imágenes
 
 ## Img01 · Bicicleta frente a pared
 
@@ -143,7 +134,7 @@ Vemos que con la compresión por defecto utilizando un factor de calidad de 30. 
 
 <p align="center"><em>Figura 3. Comparación imagen original/descomprimida dflt</em></p>
 
-En la imagen podemos apreciar cierto grado de pérdida de detalles, sobretodo en las ruedas de la bicicleta y en ciertas partes del suelo. En la pared blanca no se aprecia mucha diferencia al ser un elemento muy simple.
+En la imagen podemos apreciar cierto grado de pérdida de detalles, sobre todo en las ruedas de la bicicleta y en ciertas partes del suelo. En la pared blanca no se aprecia mucha diferencia al ser un elemento muy simple.
 
 
 
@@ -276,7 +267,6 @@ Obtenemos un incremento esperado, aunque en menor proporción que los factores d
 
 Se observa mayor borrosidad en toda la imagen y muchas más imperfecciones.
 
-
 - #### Compresión custom
 
 <a name="Datos caliq100 custom"></a>
@@ -298,7 +288,6 @@ Se obtiene un incremento de RC respecto al por defecto muy ligeramente superior 
 Similar resultados a la compresión por defecto.
 
 ### Caliq = 150
-
 
 - #### Compresión dflt
 
@@ -453,7 +442,7 @@ Se ha elegido la imagen *Img06.bmp* para ver como actua el algoritmo de cuantiza
 
 <p align="center"><em>Figura 31. Relación RC MSE de Img06.bmp</em></p>
 
-Esta imagen, al tener más matices de colores, una mayor cantidad de contornos, más complejidad, es más dificil de comprimir por la gran cantidad de información que debe agrupar. Con `caliQ=200`, esta imagen alcanzó un 96.4331% de tasa de compresión en la compresión por defecto, y un MSE de 132.2446. Si comparamos estos valores con la Img01, podemos observar que se ha obtenido menor compresión y un error mucho más alto. Podemos ver este comportamiento para el resto de factores de calidad, donde se obtiene una tasa de compresión ligeramente menor, y un error mucho más alto que en la imagen anterior. La gran variedad de contrastes de colores y los contornos por toda la imagen son la causa principal de dichos resultados, ya que son elementos con mucha información que son difíciles de comprimir minimizando errores..
+Esta imagen, al tener más matices de colores, una mayor cantidad de contornos, más complejidad, es más dificil de comprimir por la gran cantidad de información que debe agrupar. Con `caliQ=200`, esta imagen alcanzó un 96.4331% de tasa de compresión en la compresión por defecto, y un MSE de 132.2446. Si comparamos estos valores con la Img01, podemos observar que se ha obtenido menor compresión y un error mucho más alto. Podemos ver este comportamiento para el resto de factores de calidad, donde se obtiene una tasa de compresión ligeramente menor, y un error mucho más alto que en la imagen anterior. La gran variedad de contrastes de colores y los contornos por toda la imagen son la causa principal de dichos resultados, ya que son elementos con mucha información que son difíciles de comprimir minimizando errores.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -466,7 +455,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 ## Img09 · Losas
 
-Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy pequeño que muestra unas losas las cuales todas tienen el mismo color y hay pocos matices, además de que la imagen se percibe como una imagen de baja resolución con poca información en la cual se pueden distinguir los píxeles a simple vista.
+Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy pequeño que muestra unas losas las cuales todas tienen el mismo color y hay pocos matices, además de que la imagen tiene una baja resolución y se pueden distinguir los píxeles a simple vista. Por otro lado, hay muchos contornos, grietas y ligeros detalles que pueden llegar a complicar la compresión.
 
 <a name="Datos_Img09"></a>
 <p align="center">
@@ -509,7 +498,7 @@ Se ha elegido la imagen *Img09.bmp* ya que es una imagen de un tamaño muy peque
 
 <p align="center"><em>Figura 35. Relación RC MSE de Img09.bmp</em></p>
 
-Esta imagen, a pesar de parecer simple y tener un tamaño muy pequeño, al comprimirla, se obtiene un error muy alto. Esto puede deberse a que, a pesar de parecer una imagen simple que es muy pequeña, tiene muchos elementos distintos y mucha información que guardar, haciendo que una compresión sin errores sea dificil. Aún así, las tasas de compresión si que son más altas y crecen bastante con cada aumento del factor de calidad. Se aprecia una mayor mejora con la utilización de la compresión a medida.
+Esta imagen, a pesar de parecer simple y tener un tamaño muy pequeño, al comprimirla, obtuvo el error más alto de todas las imágenes, con valores de MSE entre 42.5397 y 151.1946. Igualmente, se alcanzó una alta tasa de compresión utilizando la compresión por defecto, llegando a valer dicha tasa 97.4538% con `caliQ=200`. Esta alta compresión junto con el alto error se produce a causa de una combinación de la baja resolución de la imagen junto con todos los pequeños detalles y contornos que posee. Con la compresión a medida se obtuvieron mejoras en la tasa de compresión similares a las obtenidas con la Img01, con unos aumentos en la tasa de compresión de 0.1%-0.35%.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -565,7 +554,7 @@ Se ha elegido la imagen *Img11.bmp* ya que es una imagen sobre un barco en la ar
 
 <p align="center"><em>Figura 40. Relación RC MSE de Img11.bmp</em></p>
 
-Está imagen es una imagen mucho más compleja, con muchos elementos y detalles por todas partes. Es por esto que se observa que se obtiene una menor tasa de compresión. El compresor determina mucha información importante que no puede ignorar, por lo que se le hace más dificil comprimir mucho la imagen, y se obtienen menores tasas que las anteriores imágenenes, sobretodo para factores de calidad bajos. Por otro lado, no se observan valores de MSE muy altos teniendo en cuenta la gran cantidad de detalles que se pueden perder. Esto se debe a las reducidas tasas de compresión. Al comprimir menos la imagen, se mantienen más información, lo que permite restaurar la imagen con mayor fidelidad a pesar de la complejidad de esta. En cuanto a la compresión a medida, observamos que conforme va creciendo el factor de calidad, va aumentando la diferencia con la tasa de compresión de la compresión por defecto, mostrando que la compresión a medida realiza un mucho mejor trabajo, sobretodo cuando se intentan alcanzar altas tasas de compresión.
+Está imagen es una imagen mucho más compleja, con muchos elementos y detalles por todas partes. Es por esto que se observa que se obtiene una menor tasa de compresión. El compresor determina mucha información importante que no puede ignorar, por lo que se le hace más dificil comprimir mucho la imagen, y se obtienen menores tasas que las anteriores imágenenes, sobre todo para factores de calidad bajos. Por otro lado, no se observan valores de MSE muy altos teniendo en cuenta la gran cantidad de detalles que se pueden perder. Esto se debe a las reducidas tasas de compresión. Al comprimir menos la imagen, se mantienen más información, lo que permite restaurar la imagen con mayor fidelidad a pesar de la complejidad de esta. En cuanto a la compresión a medida, observamos que conforme va creciendo el factor de calidad, va aumentando la diferencia con la tasa de compresión de la compresión por defecto, mostrando que la compresión a medida realiza un mucho mejor trabajo, sobre todo cuando se intentan alcanzar altas tasas de compresión.
 
 Añadiremos una comparación de las imagen original y comprimida con el orden de calidad mayor para apreciar el ruido.
 
@@ -578,7 +567,7 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 
 ## Img15 · Barco en la arena blanco y negro
 
-Se ha elegido la imagen *Img15.bmp* ya que es una imagen ya analizada salvo que está en blanco y negro, por lo que veremos como la ausencia de crominancia afecta a la compresión y podremos compararla con la versión con crominancia.
+Se ha elegido la imagen *Img15.bmp* ya que es una imagen ya analizada salvo que está en blanco y negro, por lo que veremos como una crominancia constante afecta a la compresión.
 
 <a name="Datos_Img15"></a>
 <p align="center">
@@ -691,14 +680,6 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 - **Huffman** · [Comprobar si ambos métodos reconstruyen con el mismo MSE al fijar imagen y caliQ. Si hay diferencias en RC, explicar la contribución de la longitud de los códigos y del espacio ocupado por las tablas a medida.]
 - **Contenido y calidad visual** · [Comparar cuantitativa y cualitativamente imágenes con texturas, contraste o dimensiones diferentes. Identificar dónde se pierde detalle o aparecen artefactos, si se observaron.]
 
-### 4.3. Comparación con JPEG de ImageMagick
-
-[Incluir una gráfica de tres curvas para cada imagen representativa seleccionada. Comparar el MSE en el tramo en el que las tasas de compresión se solapan y señalar el caliQ y los niveles de calidad JPEG asociados a los puntos discutidos.]
-
-### 4.4. Similitud estructural
-
-[Presentar valores de SSIM y MSE con las imágenes y factores de calidad correspondientes. Mostrar algún recorte comparable cuando contribuya a explicar qué estructuras o texturas conserva cada reconstrucción.]
-
 ## 5. Conclusiones
 
 [Resumir el resultado principal sobre el compromiso entre ahorro y error y qué diferencia se observó entre los dos métodos. Referirse a resultados concretos y delimitar la conclusión al conjunto estudiado. Destacar las aportaciones originales si se realizaron.]
@@ -711,20 +692,3 @@ Añadiremos una comparación de las imagen original y comprimida con el orden de
 - ImageMagick. Documentación de las opciones de codificación JPEG. [Referencia de línea de comandos](https://imagemagick.org/command-line-options/#quality)
 - MathWorks. Medición de la similitud estructural. [Documentación de SSIM](https://www.mathworks.com/help/images/ref/ssim.html)
 
-
-- [Añadir las referencias teóricas consultadas y las fuentes de las imágenes. Para una fuente web, incluir título, enlace clicable y fecha de la última visita.]
-
-## 7. Anexo opcional
-
-[Incluir únicamente si ayuda a reproducir o interpretar el trabajo. Describir brevemente el propósito y los aspectos relevantes del software usado o de una comprobación complementaria. Retirar este apartado y su entrada en el índice si queda vacío.]
-
-<!--
-Control de trabajo para uso propio
-
-- Verificación inicial de la práctica 4. Usar Img03.bmp a caliQ = 100 en ambas variantes y contrastar con el anexo D del guion. Referencia de MSE 98,4049 en ambos casos. RC 93,6980 % por defecto y 93,8320 % a medida. El guion admite pequeñas diferencias por entorno. Al comparar los tamaños, tener en cuenta que esta implementación incluye su propia cabecera en el total.
-- Durante cada prueba, mantener el BMP original en la carpeta de trabajo, con el mismo nombre base que el comprimido. Archivar las salidas que se quieran conservar antes de cambiar caliQ, porque el nombre de salida se repite al cambiar la calidad. Cerrar las figuras después de inspeccionarlas o exportarlas si se ejecuta una batería.
-- Completar y revisar las tablas, las gráficas y la discusión por imagen y entre imágenes.
-- Revisar que los .m funcionen y estén comentados. Es un requisito previo de evaluación. Reservar el código fuente para source.
-- Entrega individual. Crear un único ZIP con carpeta Apellido-Nombre. Incluir en source los .m necesarios, los BMP originales y los comprimidos que el guion pide para tres factores de calidad por imagen. Conservar durante las pruebas las salidas de ambas variantes para esos tres factores, separadas por caliQ para evitar sobrescrituras.
-- Guardar el PDF de la memoria en doc. Los fuentes editables de la memoria pueden ir en doc/source si se incluyen. Comprobar la fecha en el llamamiento oficial y entregar por Tareas del Aula Virtual.
--->
